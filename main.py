@@ -18,16 +18,15 @@ from dotenv import load_dotenv
 from ddgs import DDGS
 from langchain_core.messages import SystemMessage
 from langchain_core.tools import tool
-from langchain_openai import AzureChatOpenAI
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver
+from AMDClaude import AMDClaude
+
 
 load_dotenv() # Load environment variables from .env file if present
 
-LLM_GATEWAY_KEY = os.environ["LLM_GATEWAY_KEY"]
 SKILLHUB_REGISTRY = os.environ.get("SKILLHUB_REGISTRY", "http://localhost:8080")
 SKILLHUB_MOCK_USER = os.environ.get("SKILLHUB_MOCK_USER", "local-admin")
-
 
 class Skill(TypedDict):
     name: str
@@ -174,16 +173,7 @@ def main() -> None:
 
     system_prompt = _build_system_prompt(SKILLS)
 
-    # Can replace with AzureChatOpenAI or any other LLM that langchain supports by implementing a simple wrapper to match the expected interface
-    llm = AzureChatOpenAI(
-        azure_endpoint="https://llm-api.amd.com",
-        azure_deployment="dvue-aoai-001-gpt4turbo",
-        api_version="2024-02-01",
-        api_key="dummy",
-        temperature=0,
-        max_tokens=3000,
-        default_headers={"Ocp-Apim-Subscription-Key": LLM_GATEWAY_KEY},
-    )
+    llm = AMDClaude(api_key=os.environ["LLM_GATEWAY_KEY"], max_tokens=3000)
     agent = create_agent(
         llm,
         tools=[load_skill, web_search],
