@@ -1,4 +1,6 @@
-''' A simple command-line agent that integrates with SkillHub to load and use specialized skills on demand.
+'''
+Description:
+A simple command-line agent that integrates with SkillHub to load and use specialized skills on demand.
 Setup: 
 1. Set up uv -- run `uv init` and `uv sync` to create a new environment and install dependencies.
 2. Run SkillHub locally or update SKILLHUB_REGISTRY in .env to point to a running instance.
